@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkLink — Start Something Meaningful</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 2s infinite',
+                        'float-slow': 'float 8s ease-in-out 1s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out',
+                        'fade-in-down': 'fadeInDown 0.5s ease-out',
+                        'scale-in': 'scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                        'slide-right': 'slideRight 0.3s ease-out',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(3deg)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeInDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        slideRight: {
+                            '0%': { opacity: '0', transform: 'translateX(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(168, 85, 247, 0.4)' },
+                            '100%': { boxShadow: '0 0 40px rgba(168, 85, 247, 0.8)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: #0a0a0f;
+            overflow-x: hidden;
+        }
+
+        .bg-animated {
+            background: linear-gradient(135deg, #1a0533 0%, #0f172a 25%, #1e1b4b 50%, #0f172a 75%, #1a0533 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(168, 85, 247, 0.15), 0 0 30px rgba(236, 72, 153, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc, #f472b6, #818cf8, #c084fc);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 5s ease infinite;
+        }
+
+        @keyframes gradientText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #9333ea, #db2777);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(147, 51, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:active { transform: translateY(0) scale(0.98); }
+
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2s linear infinite;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .screen { display: none; }
+        .screen.active { display: flex; }
+
+        .card-flip-container { perspective: 1000px; }
+
+        .card-flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card-flip-container.flipped .card-flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .card-back { transform: rotateY(180deg); }
+
+        .prompt-card {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .prompt-card.switching {
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            z-index: 1000;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .mode-icon {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .glass-card:hover .mode-icon {
+            transform: scale(1.2) rotate(-5deg);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #9333ea, #db2777, #f59e0b);
+            background-size: 200% 100%;
+            animation: progressGlow 3s ease infinite;
+        }
+
+        @keyframes progressGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 1; transform: scale(1) translate(0, 0); }
+            100% { opacity: 0; transform: scale(0) translate(var(--tx), var(--ty)); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(147, 51, 234, 0.3); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(147, 51, 234, 0.5); }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(192, 132, 252, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-animated min-h-screen text-white font-sans antialiased">
+
+    <!-- Floating Background Shapes -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="floating-shape w-96 h-96 bg-purple-600 top-0 -left-48 animate-float"></div>
+        <div class="floating-shape w-80 h-80 bg-pink-600 bottom-20 -right-40 animate-float-delayed"></div>
+        <div class="floating-shape w-64 h-64 bg-blue-600 top-1/2 left-1/4 animate-float-slow"></div>
+        <div class="floating-shape w-48 h-48 bg-indigo-500 top-1/4 right-1/3 animate-float-delayed"></div>
+        <div class="floating-shape w-72 h-72 bg-violet-700 -bottom-20 left-1/3 animate-float"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast glass-strong rounded-2xl px-6 py-4 flex items-center gap-3">
+        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+        <span id="toastMessage" class="text-sm font-medium">Link copied!</span>
+    </div>
+
+    <!-- ==================== LANDING SCREEN ==================== -->
+    <div id="landingScreen" class="screen active flex-col items-center justify-center min-h-screen px-4 relative z-10">
+        <div class="text-center max-w-2xl mx-auto animate-fade-in-up">
+            <!-- Logo -->
+            <div class="mb-8 relative inline-block">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-2xl shadow-purple-500/30 animate-glow">
+                    <i class="fas fa-bolt text-3xl text-white"></i>
+                </div>
+                <div class="absolute -top-2 -right-2 w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center animate-pulse-slow">
+                    <i class="fas fa-heart text-xs text-white"></i>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-5xl md:text-7xl font-display font-bold mb-4 leading-tight">
+                <span class="gradient-text">SparkLink</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="text-xl md:text-2xl text-white/70 font-light mb-4 tracking-wide">
+                Start something meaningful
+            </p>
+
+            <!-- Description -->
+            <p class="text-base md:text-lg text-white/50 mb-12 max-w-lg mx-auto leading-relaxed">
+                A lightweight conversation experience that helps two people connect through shared prompts, deep questions, and unexpected twists.
+            </p>
+
+            <!-- CTA Button -->
+            <button onclick="goToModeSelection()" class="btn-primary px-10 py-5 rounded-2xl text-lg font-semibold tracking-wide group">
+                <span class="relative z-10 flex items-center gap-3">
+                    <i class="fas fa-sparkles text-yellow-300 group-hover:animate-pulse"></i>
+                    Start a Session
+                    <i class="fas fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </span>
+            </button>
+
+            <!-- Daily Spark -->
+            <button onclick="dailySpark()" class="mt-6 text-sm text-white/40 hover:text-white/70 transition-colors flex items-center gap-2 mx-auto group">
+                <i class="fas fa-sun text-amber-400/60 group-hover:animate-spin"></i>
+                Get your Daily Spark
+            </button>
+
+            <!-- Features -->
+            <div class="mt-16 grid grid-cols-3 gap-6 max-w-md mx-auto">
+                <div class="text-center">
+                    <div class="text-2xl mb-2">🎯</div>
+                    <p class="text-xs text-white/40">4 Modes</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl mb-2">🔗</div>
+                    <p class="text-xs text-white/40">Share & Play</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl mb-2">✨</div>
+                    <p class="text-xs text-white/40">100+ Prompts</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODE SELECTION SCREEN ==================== -->
+    <div id="modeScreen" class="screen flex-col items-center justify-center min-h-screen px-4 relative z-10 py-8">
+        <div class="text-center max-w-3xl mx-auto w-full">
+            <!-- Header -->
+            <button onclick="goToLanding()" class="mb-8 text-white/40 hover:text-white/70 transition-colors flex items-center gap-2 mx-auto group animate-fade-in-down">
+                <i class="fas fa-arrow-left text-sm group-hover:-translate-x-1 transition-transform"></i>
+                Back
+            </button>
+
+            <h2 class="text-3xl md:text-5xl font-display font-bold mb-3 animate-fade-in-up">
+                Choose Your <span class="gradient-text">Vibe</span>
+            </h2>
+            <p class="text-white/50 mb-10 animate-fade-in-up" style="animation-delay: 0.1s">
+                Pick a mode that matches your energy
+            </p>
+
+            <!-- Mode Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 max-w-2xl mx-auto">
+                <!-- Romantic -->
+                <div class="glass-card rounded-3xl p-6 cursor-pointer group animate-fade-in-up" style="animation-delay: 0.15s" onclick="selectMode('romantic')">
+                    <div class="flex items-start gap-4">
+                        <div class="mode-icon w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-heart text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1 group-hover:text-pink-300 transition-colors">Romantic</h3>
+                            <p class="text-sm text-white/50 leading-relaxed">Intimate questions for deeper connections</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-white/30">
+                        <i class="fas fa-fire text-pink-400"></i>
+                        <span>Most Popular</span>
+                    </div>
+                </div>
+
+                <!-- Fun -->
+                <div class="glass-card rounded-3xl p-6 cursor-pointer group animate-fade-in-up" style="animation-delay: 0.25s" onclick="selectMode('fun')">
+                    <div class="flex items-start gap-4">
+                        <div class="mode-icon w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-face-laugh-squint text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1 group-hover:text-yellow-300 transition-colors">Fun</h3>
+                            <p class="text-sm text-white/50 leading-relaxed">Light, playful, and laugh-out-loud moments</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-white/30">
+                        <i class="fas fa-dice text-yellow-400"></i>
+                        <span>Good for icebreakers</span>
+                    </div>
+                </div>
+
+                <!-- Deep Talk -->
+                <div class="glass-card rounded-3xl p-6 cursor-pointer group animate-fade-in-up" style="animation-delay: 0.35s" onclick="selectMode('deep')">
+                    <div class="flex items-start gap-4">
+                        <div class="mode-icon w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-brain text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1 group-hover:text-blue-300 transition-colors">Deep Talk</h3>
+                            <p class="text-sm text-white/50 leading-relaxed">Thought-provoking questions that matter</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-white/30">
+                        <i class="fas fa-eye text-blue-400"></i>
+                        <span>Eye-opening</span>
+                    </div>
+                </div>
+
+                <!-- Chaos -->
+                <div class="glass-card rounded-3xl p-6 cursor-pointer group animate-fade-in-up" style="animation-delay: 0.45s" onclick="selectMode('chaos')">
+                    <div class="flex items-start gap-4">
+                        <div class="mode-icon w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-bolt text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1 group-hover:text-red-300 transition-colors">Chaos</h3>
+                            <p class="text-sm text-white/50 leading-relaxed">Unpredictable, wild, and absolutely hilarious</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-white/30">
+                        <i class="fas fa-skull text-red-400"></i>
+                        <span>Proceed with caution</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <div id="gameScreen" class="screen flex-col items-center justify-start min-h-screen px-4 relative z-10 py-6">
+        <div class="w-full max-w-lg mx-auto">
+            <!-- Top Bar -->
+            <div class="flex items-center justify-between mb-6 animate-fade-in-down">
+                <button onclick="goToModeSelection()" class="text-white/40 hover:text-white/70 transition-colors flex items-center gap-2 group">
+                    <i class="fas fa-arrow-left text-sm group-hover:-translate-x-1 transition-transform"></i>
+                    Modes
+                </button>
+                <div class="flex items-center gap-2 glass rounded-full px-4 py-2">
+                    <div id="modeBadge" class="w-2 h-2 rounded-full bg-purple-400"></div>
+                    <span id="modeLabel" class="text-xs font-medium text-white/60 uppercase tracking-wider">Romantic</span>
+                </div>
+                <button onclick="restartSession()" class="text-white/40 hover:text-white/70 transition-colors flex items-center gap-2 group">
+                    <i class="fas fa-rotate-right text-sm group-hover:rotate-180 transition-transform duration-500"></i>
+                </button>
+            </div>
+
+            <!-- Session Info -->
+            <div class="text-center mb-6 animate-fade-in">
+                <p class="text-xs text-white/30 mb-1">Session ID</p>
+                <p id="sessionIdDisplay" class="text-sm font-mono text-white/50 tracking-widest">#00000</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-1 rounded-full bg-white/5 mb-8 overflow-hidden">
+                <div id="progressBar" class="progress-bar h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <!-- Prompt Card -->
+            <div class="card-flip-container w-full mb-6 min-h-[280px] animate-fade-in-up" style="animation-delay: 0.1s">
+                <div class="card-flip-inner">
+                    <!-- Front -->
+                    <div class="card-front glass-strong rounded-3xl p-8 md:p-10 flex flex-col items-center justify-center min-h-[280px] prompt-card" id="promptCardFront">
+                        <div class="mb-6 text-4xl" id="promptEmoji">💬</div>
+                        <p id="promptText" class="text-xl md:text-2xl text-center font-medium leading-relaxed text-white/90 px-4">
+                            Loading your prompt...
+                        </p>
+                        <div id="promptCategory" class="mt-6 text-xs text-white/30 uppercase tracking-widest">
+                            Getting ready
+                        </div>
+                    </div>
+
+                    <!-- Back (Twist) -->
+                    <div class="card-back glass-strong rounded-3xl p-8 md:p-10 flex flex-col items-center justify-center min-h-[280px]">
+                        <div class="mb-4 text-3xl">🔄</div>
+                        <h4 class="text-sm font-bold text-purple-300 uppercase tracking-wider mb-3">Twist</h4>
+                        <p id="twistText" class="text-lg text-center leading-relaxed text-white/80 px-4">
+                            Twist loading...
+                        </p>
+                        <button onclick="unflipCard()" class="mt-6 text-xs text-white/40 hover:text-white/60 transition-colors">
+                            <i class="fas fa-arrow-left mr-1"></i> Back to prompt
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-3 mb-8 animate-fade-in-up" style="animation-delay: 0.2s">
+                <div class="flex gap-3">
+                    <button onclick="nextPrompt()" class="btn-primary flex-1 py-4 rounded-2xl font-semibold text-base flex items-center justify-center gap-2">
+                        <i class="fas fa-forward text-sm"></i>
+                        Next Prompt
+                    </button>
+                    <button onclick="revealTwist()" id="twistBtn" class="btn-secondary px-5 py-4 rounded-2xl font-medium flex items-center justify-center gap-2">
+                        <i class="fas fa-eye text-sm"></i>
+                        <span class="hidden sm:inline">Twist</span>
+                    </button>
+                </div>
+                <button onclick="shareSession()" class="btn-secondary py-4 rounded-2xl font-medium flex items-center justify-center gap-2 w-full">
+                    <i class="fas fa-share-nodes"></i>
+                    Share This Session
+                </button>
+            </div>
+
+            <!-- Daily Spark & Restart -->
+            <div class="flex gap-3 justify-center animate-fade-in-up" style="animation-delay: 0.3s">
+                <button onclick="dailySpark()" class="btn-secondary px-5 py-3 rounded-xl text-sm flex items-center gap-2">
+                    <i class="fas fa-sun text-amber-400"></i>
+                    Daily Spark
+                </button>
+                <button onclick="restartSession()" class="btn-secondary px-5 py-3 rounded-xl text-sm flex items-center gap-2">
+                    <i class="fas fa-rotate-right"></i>
+                    Restart
+                </button>
+            </div>
+
+            <!-- Spark Counter -->
+            <div class="mt-8 text-center animate-fade-in" style="animation-delay: 0.4s">
+                <p class="text-xs text-white/20">
+                    <i class="fas fa-bolt text-yellow-500/40 mr-1"></i>
+                    <span id="sparkCount">0</span> sparks shared this session
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DAILY SPARK MODAL ==================== -->
+    <div id="dailySparkModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDailySpark()"></div>
+        <div class="glass-strong rounded-3xl p-8 max-w-md w-full relative z-10 animate-scale-in">
+            <button onclick="closeDailySpark()" class="absolute top-4 right-4 text-white/30 hover:text-white/60 transition-colors">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <div class="text-center">
+                <div class="text-5xl mb-4">✨</div>
+                <h3 class="text-2xl font-display font-bold mb-2 gradient-text">Daily Spark</h3>
+                <p id="dailySparkText" class="text-lg text-white/80 leading-relaxed mb-6 px-2">
+                    Loading your spark...
+                </p>
+                <div class="flex gap-3 justify-center">
+                    <button onclick="refreshDailySpark()" class="btn-secondary px-5 py-3 rounded-xl text-sm flex items-center gap-2">
+                        <i class="fas fa-rotate"></i>
+                        Another
+                    </button>
+                    <button onclick="useDailySpark()" class="btn-primary px-5 py-3 rounded-xl text-sm font-semibold flex items-center gap-2">
+                        <i class="fas fa-play"></i>
+                        Use This
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ===== PROMPTS DATABASE =====
+        const prompts = {
+            romantic: [
+                { q: "What made you smile today?", emoji: "😊", category: "Reflection" },
+                { q: "What do you secretly appreciate about me?", emoji: "💝", category: "Appreciation" },
+                { q: "What's your favorite memory of us?", emoji: "🌹", category: "Memories" },
+                { q: "When did you first realize you cared about me?", emoji: "💫", category: "Origins" },
+                { q: "What's something I do that makes you feel loved?", emoji: "🤗", category: "Love Language" },
+                { q: "If you could relive one day with me, which would it be?", emoji: "📅", category: "Time Travel" },
+                { q: "What's a small thing I do that means the world to you?", emoji: "✨", category: "Small Things" },
+                { q: "What does your ideal date night look like?", emoji: "🌙", category: "Dreams" },
+                { q: "What's the most romantic thing you've ever wanted to do?", emoji: "🎭", category: "Fantasy" },
+                { q: "What song makes you think of me?", emoji: "🎵", category: "Music" },
+                { q: "What's something you've been meaning to tell me?", emoji: "💌", category: "Unspoken" },
+                { q: "What's your favorite physical feature of mine?", emoji: "👀", category: "Attraction" },
+                { q: "What do you imagine our future looks like?", emoji: "🏡", category: "Future" },
+                { q: "When do you feel closest to me?", emoji: "🫂", category: "Closeness" },
+                { q: "What's the sweetest thing someone could do for you?", emoji: "🍯", category: "Sweetness" },
+                { q: "If we had a whole day with no responsibilities, what would we do?", emoji: "🌅", category: "Daydream" },
+                { q: "What's something about love you learned from your parents?", emoji: "👨‍👩‍👧", category: "Roots" },
+                { q: "What's your love language and how can I speak it better?", emoji: "🗣️", category: "Growth" },
+                { q: "What's a moment with me that you think about often?", emoji: "💭", category: "Reflection" },
+                { q: "What's one thing you'd never want to change about us?", emoji: "🔒", category: "Forever" },
+                { twist: "Now close your eyes and say it out loud." },
+                { twist: "Send them a voice message saying exactly that." },
+                { twist: "Hold their hand while you answer." },
+                { twist: "Whisper your answer." },
+                { twist: "Describe it in 3 words only." },
+                { twist: "Now do the thing you just described." },
+            ],
+            fun: [
+                { q: "What's your most embarrassing moment?", emoji: "😅", category: "Confession" },
+                { q: "If you were a meme, which one would you be?", emoji: "🐸", category: "Identity" },
+                { q: "What's the weirdest thing you've Googled recently?", emoji: "🔍", category: "Search History" },
+                { q: "What's your guilty pleasure song?", emoji: "🎤", category: "Music" },
+                { q: "If you could have any superpower for one day, what would it be?", emoji: "🦸", category: "Superhero" },
+                { q: "What's the worst pickup line you've ever used or received?", emoji: "😏", category: "Romance Fails" },
+                { q: "What's your most controversial food opinion?", emoji: "🍕", category: "Hot Takes" },
+                { q: "If your life was a movie, what genre would it be?", emoji: "🎬", category: "Cinema" },
+                { q: "What's the funniest autocorrect fail you've had?", emoji: "📱", category: "Tech Fails" },
+                { q: "What celebrity would play you in a movie?", emoji: "⭐", category: "Casting" },
+                { q: "What's the dumbest way you've injured yourself?", emoji: "🤕", category: "Ouch" },
+                { q: "What's your weirdest habit that no one knows about?", emoji: "🤫", category: "Secret" },
+                { q: "If animals could talk, which would be the rudest?", emoji: "🐱", category: "Animals" },
+                { q: "What's the most childish thing you still do?", emoji: "🧸", category: "Inner Child" },
+                { q: "What would your reality TV show be called?", emoji: "📺", category: "Entertainment" },
+                { q: "What's your best impression of me?", emoji: "🎭", category: "Impressions" },
+                { q: "If you could swap lives with anyone for a week, who?", emoji: "🔄", category: "Swap" },
+                { q: "What's the most useless talent you have?", emoji: "🎪", category: "Talent" },
+                { q: "What's the strangest dream you remember having?", emoji: "💤", category: "Dreams" },
+                { q: "If you were a vegetable, which one and why?", emoji: "🥕", category: "Absurd" },
+                { twist: "Now do your best impression of that meme." },
+                { twist: "Send the screenshot of that Google search." },
+                { twist: "Sing it. Right now." },
+                { twist: "Act it out dramatically." },
+                { twist: "Text it to a random contact." },
+            ],
+            deep: [
+                { q: "What's something you've never told anyone?", emoji: "🔐", category: "Secret" },
+                { q: "What fear do you hide from the world?", emoji: "👤", category: "Vulnerability" },
+                { q: "What's the hardest lesson life has taught you?", emoji: "📖", category: "Wisdom" },
+                { q: "If you could change one decision in your life, what would it be?", emoji: "⏪", category: "Regret" },
+                { q: "What does success truly mean to you?", emoji: "🏆", category: "Values" },
+                { q: "What's something you're struggling with right now?", emoji: "🌊", category: "Current" },
+                { q: "What's a belief you held strongly that you've since changed?", emoji: "🔄", category: "Growth" },
+                { q: "What do you think happens after we die?", emoji: "🌌", category: "Existential" },
+                { q: "What's the kindest thing a stranger has done for you?", emoji: "🤝", category: "Humanity" },
+                { q: "What's a dream you gave up on? Do you regret it?", emoji: "💔", category: "Loss" },
+                { q: "What part of yourself are you still trying to accept?", emoji: "🪞", category: "Self" },
+                { q: "What's the most painful truth you've had to face?", emoji: "⚡", category: "Truth" },
+                { q: "If you had one year left to live, what would you do?", emoji: "⏳", category: "Mortality" },
+                { q: "What do you wish people understood about you?", emoji: "📢", category: "Understanding" },
+                { q: "What's a moment that fundamentally changed who you are?", emoji: "🦋", category: "Transformation" },
+                { q: "What's something you forgive yourself for?", emoji: "🕊️", category: "Forgiveness" },
+                { q: "What would you tell your 10-year-old self?", emoji: "👦", category: "Time" },
+                { q: "What's the weight you carry that no one sees?", emoji: "🎒", category: "Burden" },
+                { q: "What does being truly free mean to you?", emoji: "🕊️", category: "Freedom" },
+                { q: "What legacy do you want to leave behind?", emoji: "🏛️", category: "Legacy" },
+                { twist: "Sit in silence for 10 seconds after answering." },
+                { twist: "Write it down before speaking it." },
+                { twist: "Look in each other's eyes while answering." },
+                { twist: "Share why this question matters to you." },
+                { twist: "Answer with your gut — no overthinking." },
+            ],
+            chaos: [
+                { q: "Defend pineapple on pizza like your life depends on it", emoji: "🍍", category: "Debate" },
+                { q: "Make up a fake story about us right now", emoji: "📖", category: "Storytime" },
+                { q: "What's the most unhinged thought you've had today?", emoji: "🌀", category: "Chaos" },
+                { q: "If you had to replace your hands with anything, what would it be?", emoji: "🤚", category: "Absurd" },
+                { q: "Convince me that hot dogs are sandwiches", emoji: "🌭", category: "Debate" },
+                { q: "What would your villain origin story be?", emoji: "😈", category: "Origin" },
+                { q: "If you could make one thing legal for 24 hours, what?", emoji: "⚖️", category: "Anarchy" },
+                { q: "Describe your personality as a kitchen appliance", emoji: "🍳", category: "Absurd" },
+                { q: "What conspiracy theory do you lowkey believe?", emoji: "👽", category: "Conspiracy" },
+                { q: "If animals ran the government, which species should lead?", emoji: "🐘", category: "Politics" },
+                { q: "What's the most illegal-sounding legal thing you've done?", emoji: "🚔", category: "Rebellion" },
+                { q: "If you could curse one person with an inconvenience, what?", emoji: "🧙", category: "Curse" },
+                { q: "What's your hot take that would get you cancelled?", emoji: "🔥", category: "Hot Take" },
+                { q: "Invent a new holiday and explain how we celebrate it", emoji: "🎉", category: "Invention" },
+                { q: "If your phone could only have 3 apps forever, which?", emoji: "📱", category: "Survival" },
+                { q: "What's the most chaotic group chat you're in?", emoji: "💬", category: "Drama" },
+                { q: "If you had to fight 100 duck-sized horses or 1 horse-sized duck?", emoji: "🐴", category: "Battle" },
+                { q: "What would your WWE entrance be like?", emoji: "🎸", category: "Wrestling" },
+                { q: "If you could make one sound effect mandatory in conversation, what?", emoji: "🔊", category: "Audio" },
+                { q: "What's the most random fact you know that sounds fake?", emoji: "🧠", category: "Knowledge" },
+                { twist: "Argue the opposite of what you actually believe." },
+                { twist: "Say it in an accent." },
+                { twist: "Make it into a rap." },
+                { twist: "Say it as dramatically as possible." },
+                { twist: "Now defend the opposite position." },
+            ]
+        };
+
+        // ===== STATE =====
+        let currentMode = null;
+        let sessionId = null;
+        let currentPromptIndex = -1;
+        let sparkCount = 0;
+        let usedPrompts = [];
+        let isFlipped = false;
+
+        // ===== UTILITY FUNCTIONS =====
+        function generateSessionId() {
+            return Math.floor(10000 + Math.random() * 90000);
+        }
+
+        function getRandomPrompt(mode) {
+            const modePrompts = prompts[mode].filter((_, i) => i < 20); // Only questions, not twists
+            if (usedPrompts.length >= modePrompts.length) {
+                usedPrompts = [];
+            }
+            let available = modePrompts.filter((_, i) => !usedPrompts.includes(i));
+            let randomIndex = Math.floor(Math.random() * available.length);
+            let originalIndex = modePrompts.indexOf(available[randomIndex]);
+            usedPrompts.push(originalIndex);
+            return available[randomIndex];
+        }
+
+        function getRandomTwist() {
+            const modeTwists = prompts[currentMode].filter((_, i) => i >= 20);
+            return modeTwists[Math.floor(Math.random() * modeTwists.length)].twist;
+        }
+
+        function getAllPromptsForDaily() {
+            let all = [];
+            Object.values(prompts).forEach(modePrompts => {
+                modePrompts.filter(p => !p.twist).forEach(p => all.push(p));
+            });
+            return all;
+        }
+
+        // ===== TOAST =====
+        function showToast(message, icon = 'fa-check-circle', color = 'text-green-400') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const iconEl = toast.querySelector('i');
+            toastMessage.textContent = message;
+            iconEl.className = `fas ${icon} ${color} text-xl`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ===== SCREEN MANAGEMENT =====
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function goToLanding() {
+            showScreen('landingScreen');
+            window.history.replaceState({}, '', window.location.pathname);
+        }
+
+        function goToModeSelection() {
+            showScreen('modeScreen');
+        }
+
+        // ===== MODE SELECTION =====
+        function selectMode(mode) {
+            // Show shimmer/loading effect
+            const btn = event.currentTarget;
+            btn.style.pointerEvents = 'none';
+            btn.classList.add('shimmer');
+
+            setTimeout(() => {
+                btn.style.pointerEvents = 'auto';
+                btn.classList.remove('shimmer');
+
+                currentMode = mode;
+                sessionId = generateSessionId();
+                currentPromptIndex = -1;
+                sparkCount = 0;
+                usedPrompts = [];
+                isFlipped = false;
+
+                // Update URL
+                const url = new URL(window.location);
+                url.searchParams.set('mode', mode);
+                url.searchParams.set('session', sessionId);
+                window.history.replaceState({}, '', url);
+
+                // Save to localStorage
+                localStorage.setItem('sparklink_lastMode', mode);
+                localStorage.setItem('sparklink_lastSession', sessionId);
+
+                // Start game
+                showScreen('gameScreen');
+                updateGameUI();
+                nextPrompt();
+            }, 600);
+        }
+
+        // ===== GAME UI =====
+        function updateGameUI() {
+            const modeNames = {
+                romantic: { label: 'Romantic', color: 'bg-pink-400', emoji: '💕' },
+                fun: { label: 'Fun', color: 'bg-yellow-400', emoji: '🎉' },
+                deep: { label: 'Deep Talk', color: 'bg-blue-400', emoji: '🧠' },
+                chaos: { label: 'Chaos', color: 'bg-red-400', emoji: '⚡' }
+            };
+
+            const mode = modeNames[currentMode];
+            document.getElementById('modeLabel').textContent = mode.label;
+            document.getElementById('modeBadge').className = `w-2 h-2 rounded-full ${mode.color}`;
+            document.getElementById('sessionIdDisplay').textContent = `#${sessionId}`;
+            document.getElementById('sparkCount').textContent = sparkCount;
+
+            // Update progress bar (mock - based on spark count)
+            const progress = Math.min((sparkCount / 10) * 100, 100);
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function nextPrompt() {
+            const card = document.getElementById('promptCardFront');
+
+            // Animate out
+            card.classList.add('switching');
+
+            setTimeout(() => {
+                const prompt = getRandomPrompt(currentMode);
+                document.getElementById('promptText').textContent = prompt.q;
+                document.getElementById('promptEmoji').textContent = prompt.emoji;
+                document.getElementById('promptCategory').textContent = prompt.category;
+                currentPromptIndex++;
+                sparkCount++;
+
+                // Cache in localStorage
+                localStorage.setItem('sparklink_lastPrompt', prompt.q);
+
+                // Update UI
+                updateGameUI();
+
+                // Reset card flip
+                unflipCard();
+
+                // Animate in
+                setTimeout(() => card.classList.remove('switching'), 50);
+
+                // Create sparkle effect
+                createSparkles(event?.clientX || window.innerWidth / 2, event?.clientY || window.innerHeight / 2);
+            }, 300);
+        }
+
+        function revealTwist() {
+            const twist = getRandomTwist();
+            document.getElementById('twistText').textContent = twist;
+
+            const container = document.querySelector('.card-flip-container');
+            container.classList.add('flipped');
+            isFlipped = true;
+        }
+
+        function unflipCard() {
+            const container = document.querySelector('.card-flip-container');
+            container.classList.remove('flipped');
+            isFlipped = false;
+        }
+
+        function restartSession() {
+            currentPromptIndex = -1;
+            sparkCount = 0;
+            usedPrompts = [];
+            isFlipped = false;
+            unflipCard();
+            updateGameUI();
+            nextPrompt();
+            showToast('Session restarted!', 'fa-rotate-right', 'text-blue-400');
+        }
+
+        // ===== SHARE =====
+        async function shareSession() {
+            const shareUrl = `${window.location.origin}${window.location.pathname}?mode=${currentMode}&session=${sessionId}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'SparkLink Session',
+                        text: `Join my SparkLink session! Let's have a ${currentMode} conversation.`,
+                        url: shareUrl
+                    });
+                    showToast('Shared successfully!', 'fa-share-nodes', 'text-purple-400');
+                } catch (err) {
+                    // User cancelled or error
+                }
+            } else {
+                try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    showToast('Link copied to clipboard!', 'fa-copy', 'text-blue-400');
+                } catch (err) {
+                    // Fallback
+                    const textArea = document.createElement('textarea');
+                    textArea.value = shareUrl;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showToast('Link copied!', 'fa-copy', 'text-blue-400');
+                }
+            }
+        }
+
+        // ===== DAILY SPARK =====
+        function dailySpark() {
+            const allPrompts = getAllPromptsForDaily();
+            const randomPrompt = allPrompts[Math.floor(Math.random() * allPrompts.length)];
+            document.getElementById('dailySparkText').textContent = randomPrompt.q;
+            document.getElementById('dailySparkModal').style.display = 'flex';
+        }
+
+        function closeDailySpark() {
+            document.getElementById('dailySparkModal').style.display = 'none';
+        }
+
+        function refreshDailySpark() {
+            const allPrompts = getAllPromptsForDaily();
+            let randomPrompt;
+            do {
+                randomPrompt = allPrompts[Math.floor(Math.random() * allPrompts.length)];
+            } while (randomPrompt.q === document.getElementById('dailySparkText').textContent && allPrompts.length > 1);
+            document.getElementById('dailySparkText').textContent = randomPrompt.q;
+        }
+
+        function useDailySpark() {
+            const text = document.getElementById('dailySparkText').textContent;
+            closeDailySpark();
+
+            if (!currentMode) {
+                currentMode = 'romantic';
+                sessionId = generateSessionId();
+                sparkCount = 0;
+                usedPrompts = [];
+
+                const url = new URL(window.location);
+                url.searchParams.set('mode', currentMode);
+                url.searchParams.set('session', sessionId);
+                window.history.replaceState({}, '', url);
+            }
+
+            document.getElementById('promptText').textContent = text;
+            document.getElementById('promptEmoji').textContent = '✨';
+            document.getElementById('promptCategory').textContent = 'Daily Spark';
+            sparkCount++;
+            updateGameUI();
+            showScreen('gameScreen');
+            showToast('Daily Spark loaded!', 'fa-sun', 'text-amber-400');
+        }
+
+        // ===== SPARKLE EFFECT =====
+        function createSparkles(x, y) {
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.style.setProperty('--tx', (Math.random() - 0.5) * 100 + 'px');
+                sparkle.style.setProperty('--ty', (Math.random() - 0.5) * 100 + 'px');
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        // ===== URL PARAMETER HANDLING =====
+        function checkUrlParams() {
+            const url = new URL(window.location);
+            const mode = url.searchParams.get('mode');
+            const session = url.searchParams.get('session');
+
+            if (mode && prompts[mode]) {
+                currentMode = mode;
+                sessionId = session ? parseInt(session) : generateSessionId();
+                currentPromptIndex = -1;
+                sparkCount = 0;
+                usedPrompts = [];
+
+                showScreen('gameScreen');
+                updateGameUI();
+                nextPrompt();
+                showToast(`Welcome to ${mode} mode!`, 'fa-bolt', 'text-purple-400');
+            } else {
+                // Check localStorage for last session
+                const lastMode = localStorage.getItem('sparklink_lastMode');
+                if (lastMode) {
+                    // Don't auto-restore, just show landing
+                }
+                showScreen('landingScreen');
+            }
+        }
+
+        // ===== KEYBOARD SHORTCUTS =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+                if (document.getElementById('gameScreen').classList.contains('active')) {
+                    e.preventDefault();
+                    nextPrompt();
+                }
+            }
+            if (e.key === 'Escape') {
+                closeDailySpark();
+            }
+        });
+
+        // ===== CLICK SPARKLE EFFECT =====
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-primary')) {
+                createSparkles(e.clientX, e.clientY);
+            }
+        });
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUrlParams();
+
+            // Add touch-friendly active states
+            document.querySelectorAll('button, .glass-card').forEach(el => {
+                el.addEventListener('touchstart', () => {}, { passive: true });
+            });
+        });
+    </script>
+</body>
+</html>
+
